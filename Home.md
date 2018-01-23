@@ -1,0 +1,1 @@
+This is my library for the DS1307 real time clock. I made this library for an LED clock I wanted to make, as well as because some of the other libraries for this module were not as fully featured as I hoped. It's a work in progress, but as of the writing of this wiki (1/22/2018), it's functional.
