@@ -1,4 +1,3 @@
-# RTC_DS1307
 ## Description
 The RTC_DS1307 class interfaces the Arduino with the DS1307. Aside from functions for timekeeping, it has functions that interface with its other features.
 
