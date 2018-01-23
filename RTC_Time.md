@@ -27,7 +27,7 @@ This sets the minute based on the argument it is fed. If the argument is outside
 ### `setSecond(uint8_t s)`
 This sets the second based on the argument it is fed. If the argument is outside the range 0 to 59, it'll default to 0.
 ### `getDDayOfWeek(uint16_t y, uint8_t m, uint8_t d) const`
-This obtains the day of the week based on the year, month, and date it is fed. This uses the Sakamoto's method outlined [https://en.wikipedia.org/wiki/Determination_of_the_day_of_the_week#Sakamoto's_methods](here). This returns a value between 1 and 7, maintaining 1 as Sunday.
+This obtains the day of the week based on the year, month, and date it is fed. This uses the Sakamoto's method outlined [here](https://en.wikipedia.org/wiki/Determination_of_the_day_of_the_week#Sakamoto's_methods). This returns a value between 1 and 7, maintaining 1 as Sunday.
 ### `getDDayOfWeek() const`
 This returns the day of the week from 1 to 7 based on the date of the RTC_Time instance.
 ### `operator++()`
