@@ -16,7 +16,7 @@ This sets the year of the RTC_Time instance. If the year entered is outside the 
 This sets the month of the RTC_Time instance. If the month entered is outside the range of January (1) to December (12), it'll default to January. If the date set for the time instance falls outside the range of the dates in the month set, it'll automatically set the date to the new maximum date. For example, if your RTC_Time instance was originally set to 12/31/2004, but you call `setMonth(2)`, the RTC_Time instance would become 2/29/2004 after the call.
 ### `setDay(uint8_t d)`
 This sets the date of the RTC_Time instance. If the date entered is outside the range of 1 to however many dates are in the RTC_Time's month currently, then it'll default setting the date to 1.
-### `setDayOfWeek(void)`
+### `setDayOfWeek()`
 This sets the day of the week based on the date the RTC_Time instance is currently, with the 1 as Sunday being the convention.
 ### `setDayOfWeek(uint8_t dow)`
 This sets the day of the week based on the argument it is fed. If the argument is outside the range of 1 to 7, it'll default to 1.
@@ -28,11 +28,11 @@ This sets the minute based on the argument it is fed. If the argument is outside
 This sets the second based on the argument it is fed. If the argument is outside the range 0 to 59, it'll default to 0.
 ### `getDDayOfWeek(uint16_t y, uint8_t m, uint8_t d) const`
 This obtains the day of the week based on the year, month, and date it is fed. This uses the Sakamoto's method outlined [https://en.wikipedia.org/wiki/Determination_of_the_day_of_the_week#Sakamoto's_methods](here). This returns a value between 1 and 7, maintaining 1 as Sunday.
-### `getDDayOfWeek(void) const`
+### `getDDayOfWeek() const`
 This returns the day of the week from 1 to 7 based on the date of the RTC_Time instance.
 ### `operator++()`
 This overloaded prefix increment operator increments the RTC_Time instance by a second, automatically setting minutes, hours, the day of the week, the date, the month, and the year automatically. It'll also handle itself properly with leap years. The intent of this was to reduce the overhead needed to read the time from the DS1307 over and over again, since this is an expensive operation. Instead, it offloads timekeeping to the Arduino, relying on the DS1307 as a backup if the power goes out or the program stops. Using an interrupt and the DS1307's 1 Hz oscillator, the time instance can be kept in step with the DS1307's time without needing to read from it all the time, freeing up the Arduino to do other things. This operator has been overloaded as a `void`, so do not expect anything in return.
 ### `operator=(const RTC_Time &T)`
 This is an overloaded assignment operator, allowing you to copy RTC_Time instances.
-### `printTime(void)`
+### `printTime()`
 This prints the time to the Serial monitor.
