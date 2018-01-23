@@ -1,7 +1,7 @@
 ## Description
 The RTC_DS1307 class interfaces the Arduino with the DS1307. Aside from functions for timekeeping, it has functions that interface with its other features.
 
-## Functions
+## Methods
 ### `RTC_DS1307(void)`
 The constructor for the RTC_DS1307. Under the hood, it just calls `Wire.begin()`.
 ### `enable(void)`
